@@ -20,12 +20,16 @@ updates:
         patterns: ["*"]
     ignore:
       # These packages keep the major version of the .NET release the projects target.
-      # Retarget the projects first, then remove these three rules.
+      # Retarget the projects first, then remove the next three rules.
       - dependency-name: "Microsoft.AspNetCore.*"
         update-types: ["version-update:semver-major"]
       - dependency-name: "Microsoft.EntityFrameworkCore*"
         update-types: ["version-update:semver-major"]
       - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      # Version 5 brings analyzers made for a newer compiler than the one in the .NET 8 SDK, so the
+      # build stops (CS9057). Raise both packages together, after moving to a newer .NET SDK.
+      - dependency-name: "Microsoft.CodeAnalysis.*"
         update-types: ["version-update:semver-major"]
 
   # Actions used in .github/workflows.

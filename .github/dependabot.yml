@@ -31,6 +31,10 @@ updates:
       # build stops (CS9057). Raise both packages together, after moving to a newer .NET SDK.
       - dependency-name: "Microsoft.CodeAnalysis.*"
         update-types: ["version-update:semver-major"]
+      # Newer major versions bring a library that refuses .NET 8, so the build stops.
+      # Raise it after the projects move to a newer .NET.
+      - dependency-name: "Microsoft.SourceLink.*"
+        update-types: ["version-update:semver-major"]
 
   # Actions used in .github/workflows.
   - package-ecosystem: "github-actions"

@@ -35,6 +35,13 @@ updates:
       # Raise it after the projects move to a newer .NET.
       - dependency-name: "Microsoft.SourceLink.*"
         update-types: ["version-update:semver-major"]
+      # Version 2 brings libraries that refuse .NET 8, so the build stops.
+      # Raise it after the projects move to a newer .NET.
+      - dependency-name: "ModelContextProtocol"
+        update-types: ["version-update:semver-major"]
+      # Its major version follows the .NET release, so raise it together with .NET.
+      - dependency-name: "System.CommandLine"
+        update-types: ["version-update:semver-major"]
 
   # Actions used in .github/workflows.
   - package-ecosystem: "github-actions"
